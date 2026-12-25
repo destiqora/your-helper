@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install jaanch</title><link rel="manifest" href="manifest.webmanifest">
+<style>body{font:16px/1.6 system-ui,sans-serif;padding:16px;margin:0}button{font:600 18px system-ui;padding:14px 22px;border:0;border-radius:14px;background:#5b45e0;color:#fff}p{margin:8px 0;word-break:break-word}</style></head><body>
+<h2>Install jaanch</h2><div id="o"></div><p><button id="b" hidden>App Install karein</button></p><p><b>Is page ka screenshot bhejein.</b></p>
+<script>
+const say=(n,ok,x='')=>{const p=document.createElement('p');p.textContent=`${ok?'✅':'❌'} ${n} ${x}`;document.getElementById('o').append(p)};
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;const b=document.getElementById('b');b.hidden=false;say('Chrome install ki ijazat de raha hai',true)});
+document.getElementById('b').onclick=async()=>{ev.prompt();say('Aapka jawab:',true,(await ev.userChoice).outcome)};
+addEventListener('appinstalled',()=>say('App install ho gaya',true));
+(async()=>{
+say('HTTPS',location.protocol==='https:');
+say('Browser',true,navigator.userAgent);
+say('App ki tarah khula hai',true,matchMedia('(display-mode: standalone)').matches?'haan':'nahi');
+try{const r=await fetch('manifest.webmanifest',{cache:'no-store'});const m=await r.json();say('Manifest',r.ok,m.name);
+for(const i of m.icons.filter(i=>i.purpose==='any')){const g=new Image();g.src=i.src;try{await g.decode();say('Icon',true,i.src+' '+g.width)}catch{say('Icon',false,i.src)}}}catch(e){say('Manifest',false,e.message)}
+try{await navigator.serviceWorker.register('sw.js');await Promise.race([navigator.serviceWorker.ready,new Promise((_,n)=>setTimeout(()=>n(Error('15 sec me taiyaar nahi hua')),15000))]);say('Service worker',true)}catch(e){say('Service worker',false,e.message)}
+setTimeout(()=>{if(!ev)say('Chrome ne install ka signal nahi diya',false,'(app pehle se install ho ya browser support na kare)')},8000);
+})();
+</script></body></html>
