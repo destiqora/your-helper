@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://destiqora.github.io/your-helper/sitemap.xml
