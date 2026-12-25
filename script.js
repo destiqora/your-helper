@@ -151,3 +151,7 @@ if(!window.helperFx){window.helperFx=1;
 document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,#out .big'))e.preventDefault()});
 /* click par dust particles */
 document.addEventListener('click',e=>{if(!e.detail||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<12;i++){const p=document.createElement('i'),a=Math.random()*6.28,r=18+Math.random()*34,s=3+Math.random()*4;p.className='dust';p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;width:${s}px;height:${s}px;background:var(${i%2?'--a':'--b'})`;document.body.append(p);p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+10}px) scale(0)`,opacity:0}],{duration:450+Math.random()*300,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}},true)}
+
+/* App Install button (home page) */
+if(document.body.dataset.page==='home'){addEventListener('beforeinstallprompt',e=>{e.preventDefault();document.querySelector('#install')?.remove();const b=document.createElement('button');b.id='install';b.className='btn main';b.textContent='⬇ App Install karein';b.style.cssText='display:block;width:100%;margin:14px 0;font-size:1.1rem';b.onclick=async()=>{b.remove();e.prompt();await e.userChoice};document.querySelector('#search').before(b)});
+addEventListener('appinstalled',()=>document.querySelector('#install')?.remove())}
