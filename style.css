@@ -88,3 +88,9 @@ a.cat:active,a.card:active{transform:scale(.96)}
 .about h2{font-size:1.2rem}.about{-webkit-user-select:text;user-select:text}
 
 .hbtns{display:flex;gap:6px;margin-left:auto;align-items:center}.hbtns .btn{margin:0;display:inline-flex;padding:8px 10px}header{flex-wrap:nowrap;gap:8px}.logo{font-size:1.35rem}.toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;margin:auto;max-width:440px;padding:14px;border-radius:14px;background:#23214a;color:#fff;text-align:center}
+.logo>svg,footer>svg{display:none}
+.logo::before,footer::before{content:"";width:42px;height:42px;flex:none;border-radius:12px;background:#fff url(logo.png) center/cover}
+footer::before{display:block;margin:0 auto}
+.logo span{white-space:nowrap}.logo{font-size:1.15rem;gap:6px}#theme{font-size:.75rem;white-space:nowrap;padding:8px}
+header{padding-left:10px;padding-right:10px}
+.ipanel{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:440px;margin:auto;padding:16px;border-radius:20px;background:var(--card);box-shadow:0 8px 30px #0006;text-align:center}.ipanel .btn:disabled{opacity:.5}

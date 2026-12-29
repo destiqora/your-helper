@@ -157,7 +157,16 @@ document.addEventListener('click',e=>{if(!e.detail||matchMedia('(prefers-reduced
 const box=document.createElement('span');box.className='hbtns';head.append(box);
 const say=t=>{document.querySelector('.toast')?.remove();const p=document.createElement('p');p.className='toast';p.setAttribute('role','status');p.textContent=t;document.body.append(p);setTimeout(()=>p.remove(),7000)};
 const mk=(label,path,fn)=>{const b=document.createElement('button');b.className='btn small';b.setAttribute('aria-label',label);b.title=label;b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;b.onclick=fn;box.append(b);return b};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
-if(document.body.dataset.page==='home'&&!matchMedia('(display-mode: standalone)').matches)mk('App download karein','M12 3v12M7 10l5 5 5-5M5 21h14',async()=>{if(ev){const e=ev;ev=null;e.prompt();await e.userChoice}else say(/iphone|ipad/i.test(navigator.userAgent)?'Safari me Share button dabayein, phir Add to Home Screen chunein.':'Chrome me menu (⋮) kholein aur Add to Home screen ya Install app chunein. App pehle se ho to app list me dekhein.')});
+let dl=null,ready=null;
+const run=async()=>{const e=ev;ev=null;document.querySelector('.ipanel')?.remove();e.prompt();await e.userChoice};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(dl)dl.classList.add('main');ready?.()});
+addEventListener('appinstalled',()=>{dl?.remove();document.querySelector('.ipanel')?.remove();say('App install ho gaya')});
+const panel=()=>{document.querySelector('.ipanel')?.remove();const d=document.createElement('div');d.className='ipanel';d.innerHTML='<p>Install taiyaar ho raha hai, kuch second rukein…</p><button class="btn main" disabled>App Install karein</button><button class="btn">Band karein</button>';document.body.append(d);const [go,no]=d.querySelectorAll('button'),t=d.querySelector('p');
+no.onclick=()=>{ready=null;d.remove()};ready=()=>{t.textContent='Taiyaar hai. Neeche button dabayein.';go.disabled=false};go.onclick=run;
+setTimeout(()=>{if(go.disabled)t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'iPhone par: Safari me Share button, phir Add to Home Screen.':'Chrome ne abhi install ki ijazat nahi di. App pehle se install ho to app list me dekhein, ya page refresh karke dobara koshish karein.'},12000)};
+if(document.body.dataset.page==='home'&&!matchMedia('(display-mode: standalone)').matches)dl=mk('App download karein','M12 3v12M7 10l5 5 5-5M5 21h14',()=>ev?run():panel());
 mk('Share karein','M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',async()=>{const d={title:document.title,url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);say('Link copy ho gaya')}}catch(e){if(e.name!=='AbortError')say('Share nahi hua. Address bar se link copy karein.')}});
 box.append(th)})();
+
+/* naya logo: favicon aur iPhone icon */
+(()=>{const set=(rel,href)=>{let l=document.querySelector(`link[rel="${rel}"]`);if(!l){l=document.createElement('link');l.rel=rel;document.head.append(l)}l.href=href};set('icon','logo.png');set('apple-touch-icon','icon-192.png')})();
