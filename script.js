@@ -164,7 +164,7 @@ addEventListener('appinstalled',()=>{dl?.remove();document.querySelector('.ipane
 const panel=()=>{document.querySelector('.ipanel')?.remove();const d=document.createElement('div');d.className='ipanel';d.innerHTML='<p>Install taiyaar ho raha hai, kuch second rukein…</p><button class="btn main" disabled>App Install karein</button><button class="btn">Band karein</button>';document.body.append(d);const [go,no]=d.querySelectorAll('button'),t=d.querySelector('p');
 no.onclick=()=>{ready=null;d.remove()};ready=()=>{t.textContent='Taiyaar hai. Neeche button dabayein.';go.disabled=false};go.onclick=run;
 setTimeout(()=>{if(go.disabled)t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'iPhone par: Safari me Share button, phir Add to Home Screen.':'Chrome ne abhi install ki ijazat nahi di. App pehle se install ho to app list me dekhein, ya page refresh karke dobara koshish karein.'},12000)};
-if(document.body.dataset.page==='home'&&!matchMedia('(display-mode: standalone)').matches)dl=mk('App download karein','M12 3v12M7 10l5 5 5-5M5 21h14',()=>ev?run():panel());
+if(document.body.dataset.page==='home'&&!matchMedia('(display-mode: standalone)').matches)dl=mk('App download karein','M12 3v12M7 10l5 5 5-5M5 21h14',()=>{if(!ev)ev=window.bip||null;window.bip=null;ev?run():location.href='install.html'});
 mk('Share karein','M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',async()=>{const d={title:document.title,url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);say('Link copy ho gaya')}}catch(e){if(e.name!=='AbortError')say('Share nahi hua. Address bar se link copy karein.')}});
 box.append(th)})();
 

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App Install karein – Your Helper</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><main style="max-width:420px;margin:auto;padding:30px 16px;text-align:center"><img src="icon-192.png" alt="Your Helper logo" width="120" height="120"><h1>Your Helper app</h1><p id="t" role="status">Install taiyaar ho raha hai, kuch second rukein…</p><button class="btn main" id="b" disabled>App Install karein</button><p><a href="index.html">← Home</a></p></main>
+<script>
+let ev;const t=document.getElementById('t'),b=document.getElementById('b');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.disabled=false;t.textContent='Taiyaar hai. Button dabayein.'});
+b.onclick=async()=>{if(!ev)return;const e=ev;ev=null;b.disabled=true;e.prompt();const r=await e.userChoice;t.textContent=r.outcome==='accepted'?'Install ho raha hai. App list me dekhein.':'Install radd hua. Dobara ke liye page refresh karein.'};
+addEventListener('appinstalled',()=>t.textContent='App install ho gaya.');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+setTimeout(()=>{if(b.disabled&&t.textContent.startsWith('Install taiyaar'))t.textContent=/iphone|ipad/i.test(navigator.userAgent)?'iPhone par: Safari me Share button, phir Add to Home Screen.':'App pehle se install ho sakta hai, app list dekhein. Nahi to Chrome me ye page refresh karein.'},12000);
+</script></body></html>
