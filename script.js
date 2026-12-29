@@ -152,6 +152,12 @@ document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea
 /* click par dust particles */
 document.addEventListener('click',e=>{if(!e.detail||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<12;i++){const p=document.createElement('i'),a=Math.random()*6.28,r=18+Math.random()*34,s=3+Math.random()*4;p.className='dust';p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;width:${s}px;height:${s}px;background:var(${i%2?'--a':'--b'})`;document.body.append(p);p.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+10}px) scale(0)`,opacity:0}],{duration:450+Math.random()*300,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}},true)}
 
-/* App Install button (home page) */
-if(document.body.dataset.page==='home'){addEventListener('beforeinstallprompt',e=>{e.preventDefault();document.querySelector('#install')?.remove();const b=document.createElement('button');b.id='install';b.className='btn main';b.textContent='⬇ App Install karein';b.style.cssText='display:block;width:100%;margin:14px 0;font-size:1.1rem';b.onclick=async()=>{b.remove();e.prompt();await e.userChoice};document.querySelector('#search').before(b)});
-addEventListener('appinstalled',()=>document.querySelector('#install')?.remove())}
+/* Download (app) aur Share: header me */
+(()=>{let ev=null;const head=document.querySelector('header'),th=document.querySelector('#theme');if(!head||!th)return;
+const box=document.createElement('span');box.className='hbtns';head.append(box);
+const say=t=>{document.querySelector('.toast')?.remove();const p=document.createElement('p');p.className='toast';p.setAttribute('role','status');p.textContent=t;document.body.append(p);setTimeout(()=>p.remove(),7000)};
+const mk=(label,path,fn)=>{const b=document.createElement('button');b.className='btn small';b.setAttribute('aria-label',label);b.title=label;b.innerHTML=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;b.onclick=fn;box.append(b);return b};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+if(document.body.dataset.page==='home'&&!matchMedia('(display-mode: standalone)').matches)mk('App download karein','M12 3v12M7 10l5 5 5-5M5 21h14',async()=>{if(ev){const e=ev;ev=null;e.prompt();await e.userChoice}else say(/iphone|ipad/i.test(navigator.userAgent)?'Safari me Share button dabayein, phir Add to Home Screen chunein.':'Chrome me menu (⋮) kholein aur Add to Home screen ya Install app chunein. App pehle se ho to app list me dekhein.')});
+mk('Share karein','M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',async()=>{const d={title:document.title,url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);say('Link copy ho gaya')}}catch(e){if(e.name!=='AbortError')say('Share nahi hua. Address bar se link copy karein.')}});
+box.append(th)})();
